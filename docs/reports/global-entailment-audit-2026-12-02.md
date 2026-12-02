@@ -102,11 +102,13 @@ step.
 ### Validator stability
 
 A separate double-validator run (primary validator plus the independent second
-validator on every family) found 86/100 UNSUPPORTED and 89/100 CONTRADICTED
-agreement. Those disagreements are reported as stability flags, not used as the
-release criterion; the primary validator remains the gate used by the pipeline.
-The difference is itself evidence that these LLM labels should not be treated as
-ground truth without human spot checks.
+validator on every family) found 86/100 UNSUPPORTED agreement. Two
+double-validator runs on CONTRADICTED produced 89/100 and then 61/100 agreement
+on the same kind of records; the spread is itself evidence of label instability,
+not a property of the passages changing. These disagreements are reported as
+stability flags, not used as the release criterion; the primary validator remains
+the gate used by the pipeline. These LLM labels should not be treated as ground
+truth without human spot checks.
 
 ## Representative failures
 

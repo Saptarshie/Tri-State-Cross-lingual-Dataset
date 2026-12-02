@@ -60,10 +60,10 @@ superseded. After repair, 88 families pass all three labels under the primary
 global validator; 12 are `QUARANTINED` with machine-readable reasons and are
 excluded from `data-v5/exports/v1-88-clean` (88 families / 264 variants / 304
 claims; train 69, test 11, validation 8). The three remaining all-label counts
-are SUPPORTED 100/100, CONTRADICTED 96/100, UNSUPPORTED 91/100. A separate
-double-validator stability pass found 86/100 UNSUPPORTED and 89/100
-CONTRADICTED agreement; those disagreements are recorded, not hidden. See
-`docs/reports/global-entailment-audit-2026-12-02.md`.
+are SUPPORTED 100/100, CONTRADICTED 96/100, UNSUPPORTED 91/100. Double-validator
+stability passes found 86/100 UNSUPPORTED agreement and, on CONTRADICTED,
+89/100 then 61/100 on repeated runs; the spread is recorded as a stability
+warning, not hidden. See `docs/reports/global-entailment-audit-2026-12-02.md`.
 
 The batch manifest now says `target_families: 100`, `status: complete`; the
 remaining 126 pending / 44 quarantined candidates were not run. To resume toward

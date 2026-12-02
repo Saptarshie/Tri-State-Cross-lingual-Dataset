@@ -374,9 +374,10 @@ worth remembering. Times are local (IST).
   overlap 8) reduced to 12 quarantined families after repair; the primary
   global validator now passes SUPPORTED 100/100, CONTRADICTED 96/100,
   UNSUPPORTED 91/100.
-- A separate double-validator stability pass found 86/100 UNSUPPORTED and
-  89/100 CONTRADICTED agreement. The pipeline still uses the primary validator
-  as its release gate; the disagreements are recorded as a stability warning.
+- Double-validator stability passes found 86/100 UNSUPPORTED agreement and, on
+  CONTRADICTED, 89/100 then 61/100 on repeated runs. The spread is recorded as a
+  stability warning; the pipeline still uses the primary validator as its release
+  gate. This is not a reason to hide the disagreement or to relabel the records.
 - The 12 remaining families are marked `QUARANTINED` in the family JSON and
   `data-v5/state/state.db`; their reasons are in
   `data-v5/reports/global_entailment_quarantine_2026-12-02.json`. They are not

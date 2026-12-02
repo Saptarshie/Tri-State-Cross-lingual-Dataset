@@ -2,7 +2,7 @@
 
 Snapshot of what exists, what was measured, and what is next. Update after every substantive run.
 
-Last updated: 2026-12-02 12:20 IST (global-entailment audit: 54/100 English families invalid — 51 UNSUPPORTED and 11 CONTRADICTED, with overlap; repair run in progress).
+Last updated: 2026-12-02 14:00 IST (global-entailment migration complete: 88/100 English families clean, 12 quarantined; clean export `data-v5/exports/v1-88-clean`; `v1-100` superseded).
 
 ---
 
@@ -54,6 +54,16 @@ inventory: **100 families / 300 variants / 344 claims**; splits **train 79,
 test 12, validation 9**; total provider usage **3,820 calls / $7.0804**. The
 finalizer rebuilt the index (100 families indexed) and exported
 `data-v5/exports/v1-100/`; `data-v5/finalize.json` records `status: finalized`.
+
+**Post-global-entailment status (2026-12-02):** the `v1-100` export is
+superseded. After repair, 88 families pass all three labels under the primary
+global validator; 12 are `QUARANTINED` with machine-readable reasons and are
+excluded from `data-v5/exports/v1-88-clean` (88 families / 264 variants / 304
+claims; train 69, test 11, validation 8). The three remaining all-label counts
+are SUPPORTED 100/100, CONTRADICTED 96/100, UNSUPPORTED 91/100. A separate
+double-validator stability pass found 86/100 UNSUPPORTED and 89/100
+CONTRADICTED agreement; those disagreements are recorded, not hidden. See
+`docs/reports/global-entailment-audit-2026-12-02.md`.
 
 The batch manifest now says `target_families: 100`, `status: complete`; the
 remaining 126 pending / 44 quarantined candidates were not run. To resume toward

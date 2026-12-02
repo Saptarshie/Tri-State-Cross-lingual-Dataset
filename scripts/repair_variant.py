@@ -99,7 +99,7 @@ def main() -> int:
         result = validate_passage(
             client, cfg, family.claim_set, current.text, args.label,
             candidate_id=family.family_id, stage=f"repair_{args.label.lower()}_check",
-            use_second=False,
+            use_second=True, force_second=True,
         )
         if result.status == "PASS":
             print(f"{family.family_id} {args.label}: already PASS", file=sys.stderr)
@@ -153,7 +153,7 @@ def main() -> int:
                 client, cfg, family.claim_set, outcome.text, args.label,
                 candidate_id=family.family_id,
                 stage=f"repair_{args.label.lower()}_recheck",
-                use_second=False,
+                use_second=True, force_second=True,
             )
             if new_result.status == "PASS":
                 break

@@ -354,3 +354,38 @@ worth remembering. Times are local (IST).
   CONTRADICTED variants are not implicated by this audit.
 - Report: `docs/reports/global-entailment-audit-2026-12-02.md`.
 - Tests **145 passed**; `ruff --select F,E9` clean.
+
+## 2026-12-02 - repaired English families; 88 clean, 12 quarantined
+
+- Added `force_second` to `validate_passage`: a caller can require the
+  independent second validator even when the primary returns PASS. A
+  disagreement between the two validators is now a failure, not a silent
+  acceptance.
+- `scripts/repair_variant.py` now uses that double check and feeds both the
+  validator's evidence sentence IDs and rationale sentence IDs to the editor.
+  It writes a family back only on PASS and never touches the base passage,
+  claim set or sibling variants.
+- Added `scripts/scrub_unsupported.py`, a last-resort deterministic scrubber for
+  UNSUPPORTED variants that the editor cannot neutralize. It removes the
+  validator-named supporting sentences and the claim's required lexical
+  mentions, then revalidates double before writing. It is not used for
+  CONTRADICTED variants.
+- Repair results: initial 54 invalid families (51 UNSUPPORTED, 11 CONTRADICTED,
+  overlap 8) reduced to 12 quarantined families after repair; the primary
+  global validator now passes SUPPORTED 100/100, CONTRADICTED 96/100,
+  UNSUPPORTED 91/100.
+- A separate double-validator stability pass found 86/100 UNSUPPORTED and
+  89/100 CONTRADICTED agreement. The pipeline still uses the primary validator
+  as its release gate; the disagreements are recorded as a stability warning.
+- The 12 remaining families are marked `QUARANTINED` in the family JSON and
+  `data-v5/state/state.db`; their reasons are in
+  `data-v5/reports/global_entailment_quarantine_2026-12-02.json`. They are not
+  relabelled and are excluded from the clean export.
+- Clean export: `data-v5/exports/v1-88-clean` — 88 families, 264 variants,
+  304 claims (69 train / 11 test / 8 validation). `v1-100` remains superseded.
+- `FAM_000089` C2 and `FAM_000021` C1/C2 are the clearest examples of a
+  construction failure that sentence deletion cannot fix: the claim is
+  established by the procedural passage as a whole. Regenerate those families;
+  do not weaken the validator or relabel.
+- Tests: added an `extra_sentence_ids` regression test; full suite and ruff
+  still pass (see state).

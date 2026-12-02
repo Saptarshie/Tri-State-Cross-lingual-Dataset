@@ -32,6 +32,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--label", default="UNSUPPORTED", choices=["SUPPORTED", "CONTRADICTED", "UNSUPPORTED"])
     parser.add_argument("--limit", type=int, default=0)
     parser.add_argument("--concurrency", type=int, default=4)
+    parser.add_argument("--double", action="store_true", help="require the second validator to agree")
     parser.add_argument(
         "--output",
         default="",
@@ -70,7 +71,7 @@ def main() -> int:
             args.label,
             candidate_id=family.family_id,
             stage=f"audit_global_{args.label.lower()}",
-            use_second=False,
+            use_second=args.double, force_second=args.double,
         )
         return {
             "family_id": family.family_id,

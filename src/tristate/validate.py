@@ -135,6 +135,7 @@ def validate_passage(
     stage: str = "family_validate",
     use_second: bool = True,
     second_reason: str = "",
+    force_second: bool = False,
 ) -> ValidationResult:
     expected = EXPECTED_RELATION[label]
     relations, prompt_version, raw_ref = _run_validation(
@@ -152,7 +153,8 @@ def validate_passage(
             low_conf.append(rel.claim_id)
 
     should_second = use_second and (
-        bool(low_conf)
+        force_second
+        or bool(low_conf)
         or (bool(failures) and cfg.validation.second_validator_on_failure)
         or (
             cfg.validation.sample_second_validator > 0
@@ -173,7 +175,7 @@ def validate_passage(
         )
         agreement = round(agree / max(1, len(relations)), 4)
         for a, b in zip(relations, second_relations):
-            if a.relation != b.relation and a.relation == expected:
+            if a.relation != b.relation:
                 failures.append(
                     f"{a.claim_id}: validator disagreement ({a.relation} vs {b.relation})"
                 )

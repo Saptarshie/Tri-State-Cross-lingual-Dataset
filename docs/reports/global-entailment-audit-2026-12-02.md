@@ -4,8 +4,10 @@ Date: 2026-12-02
 Scope: all 100 accepted English families in `data-v5/families/FAM_*.json`
 Validator: `prompts/validate.md` v1.2.0 (global entailment; facts may be
 combined when they are stated in the passage)
-Check: `UNSUPPORTED` variants only
-Raw output: `data-v5/reports/global_entailment_UNSUPPORTED.json`
+Checks: initial `UNSUPPORTED` audit; post-repair audit of all three labels;
+separate double-validator stability pass
+Raw output: `data-v5/reports/global_entailment_*.json`; quarantine manifest in
+`data-v5/reports/global_entailment_quarantine_2026-12-02.json`
 
 ## Why this audit exists
 
@@ -23,9 +25,9 @@ being labelled neutral by the validator.
 
 The validator now uses global entailment. This audit measures the damage.
 
-## Result
+## Initial audit result
 
-All 100 families were audited under the same global validator.
+All 100 families were audited under the same global validator before repair.
 
 | Variant | Pass | Fail |
 |---|---:|---:|
@@ -51,6 +53,60 @@ Distribution of failing UNSUPPORTED families by number of leaked claims:
 About half of the accepted English UNSUPPORTED variants are invalid under the
 dataset's own semantic definition, and the contradiction gate has a smaller but
 real defect. The SUPPORTED variants are clean.
+
+## Post-repair audit
+
+Repair was conservative: only the failing variant was edited, the base passage
+and claim set were never touched, and a family was written back only after a
+validator `PASS`. Full records are in `data-v5/reports/repair_*.json` and
+`data-v5/reports/scrub_unsupported_shard*.json`.
+
+After repair, with the primary global validator:
+
+| Variant | Pass | Fail |
+|---|---:|---:|
+| SUPPORTED | 100 | 0 |
+| CONTRADICTED | 96 | 4 |
+| UNSUPPORTED | 91 | 9 |
+| **Fully clean families** | **88** | **12** |
+
+The 12 families that still fail are marked `QUARANTINED` in both the family
+record and `data-v5/state/state.db`, with machine-readable reasons in
+`data-v5/reports/global_entailment_quarantine_2026-12-02.json`. They are not
+relabelled and are not in the clean export. The clean export is
+`data-v5/exports/v1-88-clean` (88 families, 264 variants, 304 claims).
+
+The remaining failure classes are:
+
+| Family | Failing label | Relation observed |
+|---|---|---|
+| FAM_000012 | UNSUPPORTED | C2 ENTAILED |
+| FAM_000019 | UNSUPPORTED | C4 ENTAILED |
+| FAM_000021 | UNSUPPORTED | C1/C2 ENTAILED |
+| FAM_000041 | UNSUPPORTED | C4 ENTAILED |
+| FAM_000043 | UNSUPPORTED | C1 CONTRADICTED |
+| FAM_000055 | UNSUPPORTED | C2 ENTAILED |
+| FAM_000057 | CONTRADICTED | C2 UNCERTAIN |
+| FAM_000066 | CONTRADICTED | C3 NEUTRAL |
+| FAM_000076 | CONTRADICTED, UNSUPPORTED | C4 NEUTRAL; C1 ENTAILED |
+| FAM_000080 | UNSUPPORTED | C1/C3 ENTAILED |
+| FAM_000086 | CONTRADICTED | C3 UNCERTAIN |
+| FAM_000089 | UNSUPPORTED | C2 ENTAILED |
+
+These are construction failures, not label-repair opportunities. A distributed
+procedural claim such as FAM_000089 C2 is established by the passage as a whole;
+removing one mention is not enough, and removing the whole procedure would
+destroy the passage. Regenerating those family candidates is the correct next
+step.
+
+### Validator stability
+
+A separate double-validator run (primary validator plus the independent second
+validator on every family) found 86/100 UNSUPPORTED and 89/100 CONTRADICTED
+agreement. Those disagreements are reported as stability flags, not used as the
+release criterion; the primary validator remains the gate used by the pipeline.
+The difference is itself evidence that these LLM labels should not be treated as
+ground truth without human spot checks.
 
 ## Representative failures
 
@@ -126,9 +182,14 @@ round, CONTRADICTED passed on the first repair round after the validator's
 `S107`/`S109`/`S122` rationale was included. All three variants then validated
 `PASS`.
 
-The remaining 53 affected families are being repaired in four concurrent
-batches. Results will be recorded in `data-v5/reports/repair_*.json`; a fresh
-full audit is required before any `v1-100` replacement export.
+The remaining affected families were repaired in concurrent batches. A
+deterministic sentence scrub was used only as a last resort for UNSUPPORTED
+variants that the editor could not neutralize; it removes validator-named
+support sentences and is followed by the same double validation before writing.
+Results are in `data-v5/reports/repair_*.json` and
+`data-v5/reports/scrub_unsupported_shard*.json`. The post-repair audit above is
+the authoritative result; `v1-100` is superseded for release purposes and
+`v1-88-clean` is the clean replacement.
 
 ## Reproduce
 

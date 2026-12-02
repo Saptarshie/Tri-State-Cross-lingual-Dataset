@@ -269,6 +269,9 @@ env -u PYTHONPATH .venv/Scripts/python.exe scripts/audit_entailment.py \
   --data-dir data-v5 --label UNSUPPORTED --concurrency 6
 env -u PYTHONPATH .venv/Scripts/python.exe scripts/audit_entailment.py \
   --data-dir data-v5 --label CONTRADICTED --concurrency 6
+# require the independent second validator as well
+env -u PYTHONPATH .venv/Scripts/python.exe scripts/audit_entailment.py \
+  --data-dir data-v5 --label UNSUPPORTED --concurrency 6 --double
 ```
 
 Repair only the failing variant, preserving the base passage, claim set and the
@@ -281,14 +284,25 @@ env -u PYTHONPATH .venv/Scripts/python.exe scripts/repair_variant.py \
   --data-dir data-v5 --label UNSUPPORTED --family FAM_000008
 ```
 
-`repair_variant.py` writes a family only after the independent global validator
-returns `PASS` for that label. It feeds the validator's evidence sentence IDs
-back to the editor so distributed support is visible. A failed repair leaves the
-original family untouched. Back up `data-v5/families/` before any repair batch.
+`repair_variant.py` now forces the second validator and writes a family only
+after both validators return `PASS` for that label. It feeds the validator's
+evidence and rationale sentence IDs back to the editor so distributed support is
+visible. A failed repair leaves the original family untouched. Back up
+`data-v5/families/` before any repair batch.
 
-The 2026-12-02 audit found **54/100 English families invalid** under global
-entailment (51 UNSUPPORTED, 11 CONTRADICTED, 8 overlapping). Do not release
-`v1-100` until the repair and a fresh full audit are complete.
+For an UNSUPPORTED variant the editor still cannot neutralize, use the
+deterministic last resort (it removes validator-named support sentences and
+revalidates double before writing):
+
+```bash
+env -u PYTHONPATH .venv/Scripts/python.exe scripts/scrub_unsupported.py \
+  --data-dir data-v5 --family FAM_000006 --dry-run
+```
+
+The 2026-12-02 migration reduced invalid families from 54 to 12; those 12 are
+now `QUARANTINED` and excluded from `data-v5/exports/v1-88-clean`. The old
+`v1-100` export is superseded. Do not relabel a family to make an audit pass:
+repair or regenerate it.
 
 ---
 

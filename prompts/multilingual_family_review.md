@@ -1,5 +1,5 @@
 ---
-version: 0.2.0
+version: 0.3.0
 stage: review_family
 description: Final claim-relation review of a translated variant.
 ---
@@ -32,10 +32,18 @@ ASSEMBLED TARGET SENTENCES
 {{target_sentences_json}}
 
 For each claim, decide what the *target variant* actually does:
-- ENTAILED: the target states or clearly entails the claim;
+- ENTAILED: one target sentence (or an immediately adjacent paraphrase) states the
+  claim's specific entities, relation and value;
 - CONTRADICTED: the target denies or reverses the claim;
 - NEUTRAL: the target neither entails nor contradicts it;
 - UNCERTAIN: genuinely ambiguous.
+
+Use the same evidence standard as the English source validator: do **not chain
+separate facts from different sentences** to construct a claim. If the claim's
+specific value, entity or relation is never stated in one place, classify it
+NEUTRAL even when related facts elsewhere make it plausible. This matters for
+UNSUPPORTED variants: distributed facts must not be assembled into a supported
+claim.
 
 Map ENTAILED to SUPPORTED, NEUTRAL to UNSUPPORTED for the expected-relation
 comparison. The target must reproduce the expected relation, not merely be

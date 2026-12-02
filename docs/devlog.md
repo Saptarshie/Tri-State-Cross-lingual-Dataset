@@ -318,11 +318,18 @@ worth remembering. Times are local (IST).
   `NEUTRAL` (exactly the expected UNSUPPORTED relation), but it returned `REPAIR`
   because the shared target claim ledger contained translated claim statements.
   That is a verifier self-contradiction, not a translation failure.
-- `FAM_000008`: C4 was genuinely `ENTAILED` by `S109`/`S122` while the expected
-  relation was `UNSUPPORTED`; this is a real relation drift and remains
-  quarantined.
+- `FAM_000008`: the English validator labelled C4 `NEUTRAL` under its local-
+  evidence rule (no chaining facts from separate sentences), although the
+  UNSUPPORTED passage distributes the 21-day baseline, the 13-day median and the
+  eight-day reduction across `S109`/`S122`. The family reviewer used "clearly
+  entails" and chained them, observing `ENTAILED`. The translation is faithful;
+  the two gates used different entailment definitions. The family-review prompt
+  now enforces the same no-chaining rule as the English validator.
+- This means the remaining failure is not a translation defect and cannot be
+  repaired by editing target sentences without violating source faithfulness.
 - Fixed the family-review prompt: the target claim ledger is not evidence that a
   variant asserts the claims; for expected UNSUPPORTED, NEUTRAL is PASS; PASS
-  when every observed relation maps to expected, even if the ledger is richer.
+  when every observed relation maps to expected, even if the ledger is richer;
+  use the English validator's single-sentence/no-chaining entailment rule.
 - No rerun yet; the next batch verifies the prompt change.
 - Tests **145 passed**; `ruff --select F,E9` clean.

@@ -77,15 +77,23 @@ Both are **family relation** failures, not fixer-budget failures.
   statements. The family-review prompt has been corrected: the target claim
   ledger is not evidence that a variant asserts the claims; `NEUTRAL` is PASS
   for an expected `UNSUPPORTED` relation.
-- `FAM_000008` is a **real relation drift**. C4 is entailed by `S109`/`S122` in
-  the assembled UNSUPPORTED variant (the target states the 21→13-day improvement
-  and an eight-day reduction), while the expected relation is `UNSUPPORTED`.
-  The window fixer cannot repair this because it operates per window; it needs
-  a family-level repair or a source-label review.
+- `FAM_000008` is a **source-label / verifier-protocol mismatch**, not translation
+  drift. The English UNSUPPORTED validator uses a strict local-evidence rule:
+  a claim is ENTAILED only when one sentence (or an immediately adjacent
+  paraphrase) states its entities, relation and value; separate facts must not
+  be chained. It therefore labelled C4 NEUTRAL because the 21-day baseline,
+  the 13-day median and the eight-day reduction are distributed across different
+  sentences. The family reviewer used the looser "clearly entails" wording and
+  chained `S109` + `S122`, so it observed ENTAILED for a variant whose source
+  label is UNSUPPORTED. The translation itself is faithful; the two gates are
+  applying different entailment definitions.
+- The family-review prompt now explicitly uses the English validator's
+  no-chaining rule. Under that rule `FAM_000008` is expected to pass. This is a
+  prompt correction, not a measured result; it has not been rerun.
 
-So one of the two ReAct-arm failures is a verifier bug, not a translation
-failure. The corrected prompt has not yet been rerun; do not report 9/10 as a
-measured result until it is.
+So both ReAct-arm failures are verifier/label-protocol issues, not translation
+failures. The corrected prompts have not yet been rerun; do not report 9/10 or
+10/10 as a measured result until they are.
 
 ## Interpretation
 
@@ -96,10 +104,10 @@ measured result until it is.
 - **The ReAct fixer now earns its cost on this sample:** +2 accepted families
   for +126 manifest calls (14.5% more calls). It fixed the `FAM_000001` and
   `FAM_000007` repair failures that the deterministic arm could not.
-- **The remaining failures moved to the family relation gate.** Both arms fail
-  `FAM_000006` and `FAM_000008` because the assembled variant's claim relation
-  does not match the expected label. This is not a translation-style problem;
-  it is the family-level verifier doing its intended job.
+- **The remaining failures are not translation-style problems.** `FAM_000006`
+  was a self-contradictory family-review verdict; `FAM_000008` was a mismatch
+  between the English validator's no-chaining rule and the family reviewer's
+  holistic "clearly entails" wording.
 - **The sample is still small.** n=10, one profile, no human bilingual audit.
   The 80% result is a strong signal, not a release guarantee.
 
@@ -112,9 +120,8 @@ separate controlled experiment.
 
 Next work:
 
-1. Diagnose `FAM_000006`/`FAM_000008` family-relation failures; decide whether
-   the source family is malformed or the target needs a family-level repair
-   (the current fixer only repairs windows).
+1. Rerun the 10-family sample with the corrected family-review prompt; expect
+   `FAM_000006` and `FAM_000008` to clear, but measure rather than assume.
 2. Run 30–50 families with the round-2 settings and measure acceptance per 100
    calls.
 3. Apply the bilingual human audit to a sample of accepted families.

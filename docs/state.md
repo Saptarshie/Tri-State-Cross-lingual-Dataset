@@ -2,7 +2,7 @@
 
 Snapshot of what exists, what was measured, and what is next. Update after every substantive run.
 
-Last updated: 2026-11-25 17:05 IST (round-2 ReAct 8/10; one remaining quarantine is a family-review false positive, fixed in prompt; FAM_000008 is real drift).
+Last updated: 2026-11-25 17:20 IST (round-2 ReAct 8/10; both remaining failures traced to verifier/label protocol, not translation; family-review criteria aligned with the English validator).
 
 ---
 

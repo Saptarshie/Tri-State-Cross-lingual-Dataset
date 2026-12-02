@@ -131,6 +131,7 @@ data/
 - `docs/translation.md` — Bengali/Banglish branch: profiles, stages, quarantine, commands.
 - `docs/ablation.md` and `docs/reports/ablation-fixer-2026-11-25.md` — 10-family ReAct-vs-deterministic repair study (round 1).
 - `docs/reports/ablation-fixer-round2-2026-11-25.md` — round 2 with the loosened verifier and 30-edit budgets.
+- `docs/reports/global-entailment-audit-2026-12-02.md` — full English audit after removing the local-evidence rule; 54/100 families need source repair.
 - `docs/chat_log.md` — original research discussion (context, not a spec).
 
 ## Non-negotiables encoded in code

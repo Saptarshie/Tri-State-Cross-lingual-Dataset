@@ -1,5 +1,5 @@
 ---
-version: 3.2.0
+version: 3.3.0
 stage: edit_plan
 description: Plan coordinated localized patches for one target variant of a document.
 ---
@@ -21,7 +21,9 @@ CLAIM SET (every one of these must reach the target relation):
 Each claim lists `mentions`: sentences that plausibly state that claim's facts, not just the
 primary evidence sentence. A long document often restates the same fact in an introduction, a
 body section and a conclusion. EVERY listed mention must be patched for CONTRADICTED and
-UNSUPPORTED, and all of them must reach the same target relation:
+UNSUPPORTED, and all of them must reach the same target relation. The mention list is a
+lexical aid, not a complete semantic list: also inspect the full excerpts for other
+sentences that state, or combine with, the claim's facts, and patch those too.
 - CONTRADICTED: change every mention to the SAME incompatible alternative. If one sentence says
   38 and another still says 52, the document becomes self-contradictory and is rejected.
 - UNSUPPORTED: remove/defuse the claiming information in EVERY mention. If any mention still

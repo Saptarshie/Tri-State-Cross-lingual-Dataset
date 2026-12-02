@@ -1,5 +1,5 @@
 ---
-version: 1.1.0
+version: 1.2.0
 stage: validate
 description: Independently classify each claim's relation to a passage.
 ---
@@ -10,11 +10,11 @@ real world, or anything you believe to be true. The passage may describe fiction
 entities, places, products, studies or events; that is allowed and is not an error.
 
 Definitions:
-- ENTAILED: one sentence (or an immediately adjacent paraphrase of it) states the claim's
-  specific entities, relation and value. Evidence anywhere in the passage counts, but you may
-  NOT chain separate facts together to construct the claim. If the claim's specific value,
-  entity or relation is never stated in a single place, the relation is NEUTRAL even when
-  related facts make it plausible.
+- ENTAILED: the passage establishes the claim's specific entities, relation and value.
+  Evidence may be spread across more than one sentence; you may combine facts stated in
+  this passage, but you may NOT use outside knowledge or facts not present in the passage.
+  Cite the most decisive sentence and quote the words that establish the claim. A claim is
+  not entailed merely because it is plausible or thematically related.
 - CONTRADICTED: the passage asserts something explicitly incompatible with the claim, for
   example a different value, a different entity, a reversed relation, or a negated
   version. Merely omitting the claim is NOT contradiction.

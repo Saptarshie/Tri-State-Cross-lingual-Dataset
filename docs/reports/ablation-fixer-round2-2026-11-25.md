@@ -87,9 +87,12 @@ Both are **family relation** failures, not fixer-budget failures.
   chained `S109` + `S122`, so it observed ENTAILED for a variant whose source
   label is UNSUPPORTED. The translation itself is faithful; the two gates are
   applying different entailment definitions.
-- The family-review prompt now explicitly uses the English validator's
-  no-chaining rule. Under that rule `FAM_000008` is expected to pass. This is a
-  prompt correction, not a measured result; it has not been rerun.
+- The family-review prompt was briefly changed to copy the English validator's
+  local no-chaining rule. That was the wrong direction: the audit on 2026-12-02
+  showed the source rule itself was invalid under the objective, so both source
+  validation and family review now use global entailment. `FAM_000008` is a
+  malformed source UNSUPPORTED example and must be regenerated, not made to pass
+  by weakening the target reviewer.
 
 So both ReAct-arm failures are verifier/label-protocol issues, not translation
 failures. The corrected prompts have not yet been rerun; do not report 9/10 or

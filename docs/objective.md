@@ -103,6 +103,8 @@ The primary dataset is strict and all-or-nothing at family level:
 
 A variant that supports some claims but not others, or contradicts only some claims, is a **MIXED / INVALID candidate** for the primary dataset. Quarantine it or regenerate it; do not silently assign it one of the three primary labels.
 
+Entailment is judged over the passage as a whole. Facts stated in the passage may be combined; facts from outside the passage may not. A neutral variant must therefore remove or defuse every fact chain that would establish a claim, not merely ensure that no single sentence contains the claim.
+
 ### 2.4 Distracting information
 
 A passage can contain topically related, plausible, or distracting facts without contradicting a target claim. Such a passage can be `UNSUPPORTED` if it neither entails nor contradicts any target claim.

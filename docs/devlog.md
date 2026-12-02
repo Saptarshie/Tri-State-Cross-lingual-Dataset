@@ -324,7 +324,8 @@ worth remembering. Times are local (IST).
   eight-day reduction across `S109`/`S122`. The family reviewer used "clearly
   entails" and chained them, observing `ENTAILED`. The translation is faithful;
   the two gates used different entailment definitions. The family-review prompt
-  now enforces the same no-chaining rule as the English validator.
+  was briefly changed to copy the local no-chaining rule; that was wrong under
+  the objective and was removed on 2026-12-02 in favour of global entailment.
 - This means the remaining failure is not a translation defect and cannot be
   repaired by editing target sentences without violating source faithfulness.
 - Fixed the family-review prompt: the target claim ledger is not evidence that a
@@ -332,4 +333,24 @@ worth remembering. Times are local (IST).
   when every observed relation maps to expected, even if the ledger is richer;
   use the English validator's single-sentence/no-chaining entailment rule.
 - No rerun yet; the next batch verifies the prompt change.
+- Tests **145 passed**; `ruff --select F,E9` clean.
+
+## 2026-12-02 - global-entailment audit exposes systemic UNSUPPORTED leakage
+
+- Removed the no-chaining rule from both English validators and the multilingual
+  family reviewer. Entailment is now global: facts stated in the passage may be
+  combined, but outside knowledge is still forbidden.
+- `scripts/audit_entailment.py` now audits accepted families read-only.
+- Full audit of all 100 accepted English families under global entailment:
+  SUPPORTED 100/100 pass; CONTRADICTED 89/100; UNSUPPORTED 49/100;
+  **54 families invalid overall** (43 UNSUPPORTED only, 3 CONTRADICTED only,
+  8 both). UNSUPPORTED has 63 claim-level findings (62 entailment leaks,
+  1 contradiction).
+- This is the expected consequence of the old local-evidence rule: a neutral
+  variant often retained the distributed facts needed to establish a claim.
+  The old rule did not make the passage neutral; it only labelled it neutral.
+- `v1-100` is now marked superseded for release until the affected UNSUPPORTED
+  variants are regenerated and revalidated. The base passages and SUPPORTED/
+  CONTRADICTED variants are not implicated by this audit.
+- Report: `docs/reports/global-entailment-audit-2026-12-02.md`.
 - Tests **145 passed**; `ruff --select F,E9` clean.

@@ -1,5 +1,5 @@
 ---
-version: 1.1.0
+version: 1.2.0
 stage: validate_second
 description: Second independent relation check with a different decomposition.
 ---
@@ -13,10 +13,10 @@ the claim's subject and relation. Quote the deciding words. If the passage never
 the subject, say so.
 
 STEP 2: assign each claim one relation using this rubric.
-- ENTAILED only if a single sentence (or an immediately adjacent paraphrase) states the
-  claim's specific entities, relation and value, read literally. Do not chain separate facts
-  from different sentences to construct the claim; if the specific value/entity/relation is
-  never stated in one place, it is NEUTRAL.
+- ENTAILED only if the passage establishes the claim's specific entities, relation and
+  value, read literally. Evidence may span multiple sentences; you may combine facts
+  stated in the passage, but not facts supplied from outside it. If the passage gives
+  related facts but does not establish the claim, use NEUTRAL.
 - CONTRADICTED only if the passage makes the claim false by asserting an incompatible
   alternative. A missing statement, a different topic, a vague gesture, or "the passage
   does not say" is never a contradiction.

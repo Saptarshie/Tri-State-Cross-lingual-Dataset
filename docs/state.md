@@ -2,7 +2,7 @@
 
 Snapshot of what exists, what was measured, and what is next. Update after every substantive run.
 
-Last updated: 2026-11-25 17:20 IST (round-2 ReAct 8/10; both remaining failures traced to verifier/label protocol, not translation; family-review criteria aligned with the English validator).
+Last updated: 2026-12-02 12:20 IST (global-entailment audit: 54/100 English families invalid — 51 UNSUPPORTED and 11 CONTRADICTED, with overlap; repair run in progress).
 
 ---
 

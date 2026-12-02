@@ -181,11 +181,17 @@ def claim_mentions(base_text: str, claim: Claim, limit: int = 8) -> list[dict[st
     return [row for _, _, row in scored[:limit]]
 
 
-def editing_view(base_text: str, claims: list[Claim], cfg: Config) -> list[dict]:
+def editing_view(
+    base_text: str,
+    claims: list[Claim],
+    cfg: Config,
+    extra_sentence_ids: set[str] | None = None,
+) -> list[dict]:
     """Sentences the editor needs: claim evidence plus a local neighbourhood.
 
-    Long documents are not sent whole. Patch targets are still global sentence IDs, and the
-    patch engine applies against the full base text.
+    `extra_sentence_ids` lets a repair loop add sentences named by an independent
+    global validator, including distributed evidence that lexical mention
+    detection missed.
     """
     refs = sentence_index(base_text)
     max_view = cfg.variants.edit_view_max_sentences
@@ -193,7 +199,8 @@ def editing_view(base_text: str, claims: list[Claim], cfg: Config) -> list[dict]
         return [{"sentence_id": r.sentence_id, "text": r.text, "chars": [r.start_char, r.end_char]} for r in refs]
 
     indexes: set[int] = set()
-    evidence_ids = {s.sentence_id for c in claims for s in c.evidence_spans}
+    extra_ids = set(extra_sentence_ids or set())
+    evidence_ids = {s.sentence_id for c in claims for s in c.evidence_spans} | extra_ids
     mention_ids = {m["sentence_id"] for c in claims for m in claim_mentions(base_text, c)}
     wanted = evidence_ids | mention_ids
     neighbours = max(0, cfg.variants.edit_view_sentences)
@@ -231,6 +238,7 @@ def create_variant(
     candidate_id: str | None = None,
     prior_feedback: str = "",
     attempts_budget: int | None = None,
+    extra_sentence_ids: set[str] | None = None,
 ) -> EditOutcome:
     if label not in LABEL_OBJECTIVE:
         raise StageError("bad_label", f"unknown label {label}")
@@ -257,7 +265,10 @@ def create_variant(
             {
                 "label": label,
                 "label_objective": LABEL_OBJECTIVE[label],
-                "sentences_json": json.dumps(editing_view(base_text, claims, cfg), indent=2),
+                "sentences_json": json.dumps(
+                    editing_view(base_text, claims, cfg, extra_sentence_ids=extra_sentence_ids),
+                    indent=2,
+                ),
                 "claims_json": json.dumps(claim_payload, indent=2),
                 "feedback": feedback or "(none)",
                 "allowed_operations": allowed_ops,

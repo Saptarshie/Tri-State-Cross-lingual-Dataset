@@ -124,3 +124,16 @@ def test_editing_view_is_local_for_long_documents(tmp_path):
     assert 0 < len(view) < len(text.split("."))
     ids = {v["sentence_id"] for v in view}
     assert "S11" in ids
+
+
+def test_editing_view_includes_validator_evidence_outside_mentions(tmp_path):
+    cfg = load_config(overrides={"passage": {"target_tokens_min": 2000, "target_tokens_max": 3000}})
+    text = _long_text(200)
+    claim = Claim(
+        claim_id="C1", claim_text="System 3 changed value 33.",
+        evidence_spans=[Span(sentence_id="S11", start_char=0, end_char=4, text="Sent")],
+    )
+    view = editing_view(text, [claim], cfg, extra_sentence_ids={"S77"})
+    ids = {v["sentence_id"] for v in view}
+    assert "S11" in ids
+    assert "S77" in ids

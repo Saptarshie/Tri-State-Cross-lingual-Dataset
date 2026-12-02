@@ -258,6 +258,40 @@ Either path requires an independent `PASS` before acceptance.
 
 ---
 
+## 7.2 Global-entailment audit and repair
+
+The validator uses global entailment: facts stated in the passage may be
+combined, but outside knowledge is forbidden. After changing validator
+semantics, audit accepted families before exporting:
+
+```bash
+env -u PYTHONPATH .venv/Scripts/python.exe scripts/audit_entailment.py \
+  --data-dir data-v5 --label UNSUPPORTED --concurrency 6
+env -u PYTHONPATH .venv/Scripts/python.exe scripts/audit_entailment.py \
+  --data-dir data-v5 --label CONTRADICTED --concurrency 6
+```
+
+Repair only the failing variant, preserving the base passage, claim set and the
+other variants:
+
+```bash
+env -u PYTHONPATH .venv/Scripts/python.exe scripts/repair_variant.py \
+  --data-dir data-v5 --label UNSUPPORTED --family FAM_000008 --dry-run
+env -u PYTHONPATH .venv/Scripts/python.exe scripts/repair_variant.py \
+  --data-dir data-v5 --label UNSUPPORTED --family FAM_000008
+```
+
+`repair_variant.py` writes a family only after the independent global validator
+returns `PASS` for that label. It feeds the validator's evidence sentence IDs
+back to the editor so distributed support is visible. A failed repair leaves the
+original family untouched. Back up `data-v5/families/` before any repair batch.
+
+The 2026-12-02 audit found **54/100 English families invalid** under global
+entailment (51 UNSUPPORTED, 11 CONTRADICTED, 8 overlapping). Do not release
+`v1-100` until the repair and a fresh full audit are complete.
+
+---
+
 ## 8. Tests
 
 ```bash
